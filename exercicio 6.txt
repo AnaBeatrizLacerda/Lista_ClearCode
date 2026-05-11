@@ -1,0 +1,36 @@
+Pandas (pandas):
+
+-Para que serve: É a principal biblioteca Python para manipulação, limpeza e análise de dados. Ela introduz estruturas como DataFrame (tabelas) e Series (colunas).
+-Principais Comandos: pd.read_csv(), pd.read_excel(), df.head(), df.info(), df.describe(), df.columns.
+-Principais Funções: groupby() (agrupamento), merge() (junção de tabelas), fillna() (preencher valores faltantes), sort_values() (ordenação), apply() (aplicar funções).
+-Exemplo de uso:
+import pandas as pd
+dados = {'Nome': ['Ana', 'Bruno', 'Caio'], 'Idade': [25, 30, 22]}
+df = pd.DataFrame(dados)
+print(df['Idade'].mean())
+
+
+Requests (requests):
+
+-Para que serve: Utilizada para enviar requisições HTTP (GET, POST) de forma simples, permitindo ao Python "visitar" sites, consumir APIs e baixar conteúdo da web.
+-Principais Comandos: requests.get(), requests.post(), requests.put(), requests.delete()
+-Principais Funções/Atributos: .text (conteúdo em texto), .json() (converter resposta para JSON), .status_code (verificar se a página carregou), .headers.
+-Exemplo de uso:
+import requests
+resposta = requests.get('https://google.com')
+print(resposta.status_code)
+
+
+BeautifulSoup4 (bs4):
+
+-Para que serve: É uma biblioteca para web scraping (raspagem de dados), usada para parsear (analisar) documentos HTML e XML, facilitando a extração de informações específicas de páginas web.
+-Principais Comandos: find(), find_all(), soup.title, soup.find_all('a').
+-Principais Funções: .get_text() (extrair apenas o texto), .get('href') (obter atributos), navegação por tags (ex: soup.body.div).
+- Exemplo de uso (com requests):
+from bs4 import BeautifulSoup
+import requests
+html = requests.get('https://example.com').text
+soup = BeautifulSoup(html, 'html.parser')
+print(soup.title.get_text())
+
+
